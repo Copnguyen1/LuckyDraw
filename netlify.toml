@@ -1,0 +1,14 @@
+# The LuckyDraw app (Vite + React + TypeScript, managed with Bun) is committed
+# as a zip archive rather than as source files, so Netlify can't detect the
+# framework or install dependencies on its own. The build unpacks the archive
+# into ./app, installs dependencies from its bun.lock with the Bun version the
+# project pins (.bun-version), and runs the Vite production build.
+#
+# The archive's .env supplies VITE_LUCKYDRAW_ADDRESS, which Vite inlines at
+# build time; the app refuses to start without it.
+[build]
+  command = "rm -rf app && unzip -q luckydraw_onchain_raffle_platform_pfhng2.zip -d app && cd app && npx -y bun@1.3.14 install --frozen-lockfile && npx -y bun@1.3.14 x vite build"
+  publish = "app/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
